@@ -3,8 +3,9 @@ from rest_framework.routers import DefaultRouter
 from .views import JobListingViewSet, ApplicationViewSet
 
 router = DefaultRouter()
-router.register(r'job-listings', JobListingViewSet)
-router.register(r'applications', ApplicationViewSet)
+# "jobs" matches the frontend (/api/jobs/<id>/) and the README's documented API.
+router.register(r'jobs', JobListingViewSet, basename='job')
+router.register(r'applications', ApplicationViewSet, basename='application')
 
 urlpatterns = [
     path('', include(router.urls)),
